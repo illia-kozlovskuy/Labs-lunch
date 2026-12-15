@@ -36,3 +36,8 @@
 
 - Захист (точка входу): [DEFENSE.md](DEFENSE.md)
 - Специфікація: [task1/spec.md](task1/spec.md) · ER-модель: [task1/er.md](task1/er.md) · Аудит: [task1/audit.md](task1/audit.md) · ADR: [task1/adr/](task1/adr/) · Слід промптів: [task1/ai/](task1/ai/)
+
+## Лаба 2
+
+- Захист (точка входу): [task2/DEFENSE.md](task2/DEFENSE.md)
+- Специфікація: [task2/spec.md](task2/spec.md) · Use cases: [task2/uc.md](task2/uc.md) · Gherkin: [task2/scenarios.md](task2/scenarios.md) · EARS: [task2/requirements.md](task2/requirements.md) · Трасування: [task2/trace.md](task2/trace.md) · Аудит: [task2/audit.md](task2/audit.md) · ADR: [task2/adr/](task2/adr/) · Слід промптів: [task2/ai/](task2/ai/)
