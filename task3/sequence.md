@@ -1,4 +1,4 @@
-# Sequence-діаграми UC «Замовити обід» (вихід AI, v2)
+# Sequence-діаграми UC «Замовити обід» (вихід AI, v3)
 
 Згенеровано AI (Claude) за `spec.md` (учасники, кроки S1–S3). Учасники: актори Працівник, Ресторан, Розносник; компоненти Сайт, Сервіс меню (COMPLEX, DISH), Сервіс замовлень (ORDER, ORDER_ITEM).
 
@@ -15,16 +15,21 @@ sequenceDiagram
 
     P->>W: openMenu(date)
     activate W
-    W->>M: getMenu(date)
-    activate M
-    M-->>W: complex, dishes
-    deactivate M
-    W-->>P: меню на день
 
     alt комплекс
+        W->>M: getComplex(date)
+        activate M
+        M-->>W: complex
+        deactivate M
+        W-->>P: комплекс дня
         P->>W: selectComplex(complexId)
     else власне меню
-        loop для кожної страви (основна, салат, суп…)
+        loop для кожного розділу (основні страви, салати, супи…)
+            W->>M: getSection(date, section)
+            activate M
+            M-->>W: dishes
+            deactivate M
+            W-->>P: розділ меню
             P->>W: addDish(dishId, quantity)
         end
     end
