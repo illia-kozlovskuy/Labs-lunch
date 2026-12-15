@@ -1,6 +1,6 @@
 # ER-модель: передзамовлення обіду в офісі
 
-Фінальна версія після аудиту (v4). Історія версій: `ai/03-er-v1.md` → `ai/05-er-v2.md` → `ai/06-er-v3.md` → `ai/07-er-v4.md`.
+Фінальна версія після аудиту (v5). Історія версій: `ai/03-er-v1.md` → `ai/05-er-v2.md` → `ai/06-er-v3.md` → `ai/07-er-v4.md` → `ai/10-er-v5.md`.
 
 ```mermaid
 erDiagram
@@ -17,7 +17,7 @@ erDiagram
         string location
     }
     COMPLEX {
-        date date
+        date menu_date
     }
     DISH {
         string name
