@@ -51,3 +51,8 @@
 
 - Захист (точка входу): [task4/DEFENSE.md](task4/DEFENSE.md)
 - Специфікація: [task4/spec.md](task4/spec.md) · Машина станів: [task4/statemachine.md](task4/statemachine.md) · Аудит: [task4/audit.md](task4/audit.md) · ADR: [task4/adr/](task4/adr/) · Слід промптів: [task4/ai/](task4/ai/)
+
+## Лаба 5
+
+- Захист (точка входу): [task5/DEFENSE.md](task5/DEFENSE.md)
+- Специфікація: [task5/spec.md](task5/spec.md) · Компонентна діаграма: [task5/components.md](task5/components.md) · Аудит: [task5/audit.md](task5/audit.md) · ADR: [task5/adr/](task5/adr/) · Слід промптів: [task5/ai/](task5/ai/)
