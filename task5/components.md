@@ -1,4 +1,4 @@
-# Компонентна діаграма (вихід AI, v3)
+# Компонентна діаграма (вихід AI, v4)
 
 Згенеровано AI (Claude) за `spec.md`. Mermaid не має окремого типу component diagram, тому використано flowchart: прямокутники — компоненти; `○ IName` у компоненті — provided-інтерфейс (компонент його надає); пунктирна стрілка з підписом `IName` — required (компонент використовує інтерфейс іншого). Сіра рамка — межа системи; зовнішні інтеграції (помаранчеві, пунктир) — поза нею.
 
@@ -16,7 +16,7 @@ flowchart TB
         ORD["«component» Сервіс замовлень<br/>○ IOrders"]
         DEL["«component» Сервіс доставки<br/>○ IDelivery"]
         NOT["«component» Сервіс повідомлень<br/>○ INotify"]
-        DA["«component» Data Access<br/>○ IRepository<br/>EMPLOYEE, COMPLEX, DISH, ORDER, ORDER_ITEM"]
+        DA["«component» Data Access<br/>○ IRepository<br/>EMPLOYEE, COMPLEX, DISH, ORDER (+ етап), ORDER_ITEM"]
         DB[("«database» БД")]
     end
 
@@ -55,4 +55,4 @@ flowchart TB
 | IDelivery | Сервіс доставки | Сервіс замовлень | assignDelivery(orderId, location, items) |
 | INotify | Сервіс повідомлень | Сервіс замовлень; API / Backend (дзвінок менеджера з Панелі) | notifyNewOrder, notifyOnHold, повтор на сайті, таймер after(10 хв) |
 | ICall | Телефонія | Сервіс повідомлень | дзвінок менеджера на мобільний працівника |
-| IRepository | Data Access | Сервіс меню, Сервіс замовлень, Сервіс доставки | читання/запис сутностей моделі завдання 1 |
+| IRepository | Data Access | Сервіс меню, Сервіс замовлень, Сервіс доставки | читання/запис сутностей моделі завдання 1 + етап замовлення (7 станів завдання 4; поле в `task1/er.md` — окремою гілкою) |
