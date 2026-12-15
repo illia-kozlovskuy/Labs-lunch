@@ -1,4 +1,4 @@
-# Sequence-діаграми UC «Замовити обід» (вихід AI, v1)
+# Sequence-діаграми UC «Замовити обід» (вихід AI, v2)
 
 Згенеровано AI (Claude) за `spec.md` (учасники, кроки S1–S3). Учасники: актори Працівник, Ресторан, Розносник; компоненти Сайт, Сервіс меню (COMPLEX, DISH), Сервіс замовлень (ORDER, ORDER_ITEM).
 
@@ -47,7 +47,7 @@ sequenceDiagram
     deactivate R
 
     activate O
-    O->>D: assignDelivery(orderId, location)
+    O->>D: assignDelivery(orderId, location, items)
     activate D
     O->>O: setStage(orderId, «відправлено»)
     deactivate O
