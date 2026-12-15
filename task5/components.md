@@ -1,4 +1,4 @@
-# Компонентна діаграма (вихід AI, v1)
+# Компонентна діаграма (вихід AI, v2)
 
 Згенеровано AI (Claude) за `spec.md`. Mermaid не має окремого типу component diagram, тому використано flowchart: прямокутники — компоненти; `○ IName` у компоненті — provided-інтерфейс (компонент його надає); пунктирна стрілка з підписом `IName` — required (компонент використовує інтерфейс іншого). Сіра рамка — межа системи; зовнішні інтеграції (помаранчеві, пунктир) — поза нею.
 
@@ -10,7 +10,7 @@ flowchart TB
     subgraph SYS["Система передзамовлення обідів"]
         direction TB
         SITE["«component» Сайт<br/>(телефон і комп'ютер)"]
-        PANEL["«component» Панель ресторану"]
+        PANEL["«component» Панель ресторану<br/>вхід: логін і пароль ресторану"]
         API["«component» API / Backend<br/>○ IOrderAPI (REST)"]
         MENU["«component» Сервіс меню<br/>○ IMenu"]
         ORD["«component» Сервіс замовлень<br/>○ IOrders"]
@@ -27,7 +27,7 @@ flowchart TB
     RM --> PANEL
     SITE -. "IOrderAPI" .-> API
     PANEL -. "IOrderAPI" .-> API
-    API -. "IAuth" .-> IDP
+    API -. "IAuth (лише працівники)" .-> IDP
     API -. "IMenu" .-> MENU
     API -. "IOrders" .-> ORD
     ORD -. "IDelivery" .-> DEL
@@ -48,7 +48,7 @@ flowchart TB
 | Інтерфейс | Надає (provided) | Використовує (required) | Операції (з sequence завдання 3 і машини станів завдання 4) |
 |---|---|---|---|
 | IOrderAPI (REST) | API / Backend | Сайт, Панель ресторану | openMenu, submitOrder, changeOrder, rescheduleOrder, cancel, setStage, markReady |
-| IAuth | Робочий акаунт компанії | API / Backend | вхід працівника й менеджера (NFR-5) |
+| IAuth | Робочий акаунт компанії | API / Backend | вхід працівника (NFR-5); менеджер ресторану входить у Панель за логіном і паролем ресторану |
 | IMenu | Сервіс меню | API / Backend | getMenu, getComplex, getSection, checkIngredients, markOutOfStock |
 | IOrders | Сервіс замовлень | API / Backend | createOrder, updateItems, updateDeliveryHour, setStage, markReady, markDelivered, cancel |
 | IDelivery | Сервіс доставки | Сервіс замовлень | assignDelivery(orderId, location, items) |
