@@ -1,4 +1,4 @@
-# lunch-preorder
+# Labs-lunch
 
 Передзамовлення обіду в офісі.
 
