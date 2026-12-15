@@ -1,4 +1,4 @@
-# Компонентна діаграма (вихід AI, v2)
+# Компонентна діаграма (вихід AI, v3)
 
 Згенеровано AI (Claude) за `spec.md`. Mermaid не має окремого типу component diagram, тому використано flowchart: прямокутники — компоненти; `○ IName` у компоненті — provided-інтерфейс (компонент його надає); пунктирна стрілка з підписом `IName` — required (компонент використовує інтерфейс іншого). Сіра рамка — межа системи; зовнішні інтеграції (помаранчеві, пунктир) — поза нею.
 
@@ -30,6 +30,7 @@ flowchart TB
     API -. "IAuth (лише працівники)" .-> IDP
     API -. "IMenu" .-> MENU
     API -. "IOrders" .-> ORD
+    API -. "INotify (дзвінок з Панелі)" .-> NOT
     ORD -. "IDelivery" .-> DEL
     ORD -. "INotify" .-> NOT
     NOT -. "ICall" .-> TEL
@@ -52,6 +53,6 @@ flowchart TB
 | IMenu | Сервіс меню | API / Backend | getMenu, getComplex, getSection, checkIngredients, markOutOfStock |
 | IOrders | Сервіс замовлень | API / Backend | createOrder, updateItems, updateDeliveryHour, setStage, markReady, markDelivered, cancel |
 | IDelivery | Сервіс доставки | Сервіс замовлень | assignDelivery(orderId, location, items) |
-| INotify | Сервіс повідомлень | Сервіс замовлень | notifyNewOrder, notifyOnHold, повтор на сайті, таймер after(10 хв) |
+| INotify | Сервіс повідомлень | Сервіс замовлень; API / Backend (дзвінок менеджера з Панелі) | notifyNewOrder, notifyOnHold, повтор на сайті, таймер after(10 хв) |
 | ICall | Телефонія | Сервіс повідомлень | дзвінок менеджера на мобільний працівника |
 | IRepository | Data Access | Сервіс меню, Сервіс замовлень, Сервіс доставки | читання/запис сутностей моделі завдання 1 |
